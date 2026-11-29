@@ -30,3 +30,8 @@ class RegistrationSerializer(serializers.ModelSerializer):
         validated_data["username"] = validated_data["email"]
 
         return CustomUser.objects.create_user(**validated_data)
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)

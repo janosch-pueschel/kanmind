@@ -1,5 +1,8 @@
 from django.urls import path
 
-from user_auth.api.views import RegistrationView
+from user_auth.api.views import LoginView, RegistrationView
 
-urlpatterns = [path("registration/", RegistrationView.as_view())]
+urlpatterns = [
+    path("registration/", RegistrationView.as_view()),
+    path("login/", LoginView.as_view()),
+]
