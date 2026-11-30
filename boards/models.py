@@ -5,7 +5,10 @@ from user_auth.models import CustomUser
 
 class Board(models.Model):
     title = models.CharField(max_length=200)
-    members = models.ManyToManyField(CustomUser)
+    members = models.ManyToManyField(CustomUser, related_name="participating_boards")
+    owner = models.ForeignKey(
+        CustomUser, related_name="owned_boards", on_delete=models.CASCADE
+    )
 
 
 class Task(models.Model):
