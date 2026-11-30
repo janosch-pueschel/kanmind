@@ -19,7 +19,7 @@ class BoardListCreateAPIView(ListCreateAPIView):
         print(self.request.user.id)
         return queryset.filter(
             Q(owner_id=self.request.user) | Q(members__id=self.request.user.id)
-        )
+        ).distinct()
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
