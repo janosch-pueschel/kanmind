@@ -1,0 +1,57 @@
+from django.db import models
+
+from user_auth.models import CustomUser
+
+
+class Board(models.Model):
+    title = models.CharField(max_length=200)
+    members = models.ManyToManyField(CustomUser)
+
+
+class Task(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+
+    class TaskStatus(models.TextChoices):
+        TODO = "to-do"
+        PROGRESS = "in-progress"
+        REVIEW = "review"
+        DONE = "done"
+
+    status = models.CharField(choices=TaskStatus, max_length=11)
+
+    class TaskPriority(models.TextChoices):
+        LOW = "low"
+        MEDIUM = "medium"
+        HIGH = "high"
+
+    priority = models.CharField(choices=TaskPriority, max_length=6)
+
+    due_date = models.DateField()
+    assignee = models.ForeignKey(
+        CustomUser,
+        on_delete=models.SET_NULL,
+        related_name="assigned_tasks",
+        blank=True,
+        null=True,
+    )
+    reviewer = models.ForeignKey(
+        CustomUser,
+        on_delete=models.SET_NULL,
+        related_name="review_tasks",
+        blank=True,
+        null=True,
+    )
+    board = models.ForeignKey(Board, on_delete=models.CASCADE)
+
+
+class Comment(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    content = models.TextField()
+    author = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE,
+        blank=True,
+        null=True,
+    )
+    task = models.ForeignKey(Task, on_delete=models.CASCADE)
