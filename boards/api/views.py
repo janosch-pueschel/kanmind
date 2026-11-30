@@ -1,7 +1,13 @@
 from django.db.models import Q
-from rest_framework.generics import ListCreateAPIView
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.permissions import IsAuthenticated
 
-from boards.api.serializers import BoardSerializer
+from boards.api.permissions import IsBoardMemberOrOwner, IsBoardOwner
+from boards.api.serializers import (
+    BoardDetailSerializer,
+    BoardSerializer,
+    BoardUpdateSerializer,
+)
 from boards.models import Board
 
 
@@ -19,4 +25,18 @@ class BoardListCreateAPIView(ListCreateAPIView):
         serializer.save(owner=self.request.user)
 
 
-#
+class BoardRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    lookup_url_kwarg = "board_id"
+    queryset = Board.objects.all()
+
+    def get_serializer_class(self):
+        if self.request.method == "PATCH":
+            return BoardUpdateSerializer
+
+        return BoardDetailSerializer
+
+    def get_permissions(self):
+        if self.request.method == "DELETE":
+            return [IsAuthenticated(), IsBoardOwner()]
+
+        return [IsAuthenticated(), IsBoardMemberOrOwner()]

@@ -48,7 +48,7 @@ class Task(models.Model):
         blank=True,
         null=True,
     )
-    board = models.ForeignKey(Board, on_delete=models.CASCADE)
+    board = models.ForeignKey(Board, on_delete=models.CASCADE, related_name="tasks")
 
     def __str__(self):
         return self.title

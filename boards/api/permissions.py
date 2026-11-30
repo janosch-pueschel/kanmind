@@ -1,0 +1,13 @@
+from rest_framework import permissions
+
+
+class IsBoardMemberOrOwner(permissions.BasePermission):
+    def has_object_permission(self, request, view, obj):
+        is_owner = obj.owner_id == request.user.id
+        is_member = obj.members.filter(id=request.user.id).exists()
+        return is_owner or is_member
+
+
+class IsBoardOwner(permissions.BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return obj.owner_id == request.user.id
