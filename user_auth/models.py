@@ -4,3 +4,6 @@ from django.db import models
 
 class CustomUser(AbstractUser):
     fullname = models.CharField(max_length=150)
+
+    def __str__(self):
+        return self.fullname
