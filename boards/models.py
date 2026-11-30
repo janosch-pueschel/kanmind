@@ -10,6 +10,9 @@ class Board(models.Model):
         CustomUser, related_name="owned_boards", on_delete=models.CASCADE
     )
 
+    def __str__(self):
+        return self.title
+
 
 class Task(models.Model):
     title = models.CharField(max_length=200)
@@ -47,6 +50,9 @@ class Task(models.Model):
     )
     board = models.ForeignKey(Board, on_delete=models.CASCADE)
 
+    def __str__(self):
+        return self.title
+
 
 class Comment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
@@ -58,3 +64,6 @@ class Comment(models.Model):
         null=True,
     )
     task = models.ForeignKey(Task, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.content
