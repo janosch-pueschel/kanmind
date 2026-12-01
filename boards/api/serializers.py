@@ -91,6 +91,20 @@ class TaskSerializer(serializers.ModelSerializer):
     def get_comments_count(self, obj):
         return Comment.objects.filter(task=obj.id).count()
 
+    def validate(self, data):
+        board = data["board"]
+        board_members = Board.objects.get(id=board.id).members.all()
+        assignee = data.get("assignee")
+        reviewer = data.get("reviewer")
+
+        if not assignee in board_members and assignee is not None:
+            raise serializers.ValidationError("Assignee needs to be member of board.")
+
+        if not reviewer in board_members and reviewer is not None:
+            raise serializers.ValidationError("Reviewer needs to be member of board.")
+
+        return data
+
 
 class BoardDetailSerializer(serializers.ModelSerializer):
     members = CustomUserSerializer(many=True, read_only=True)

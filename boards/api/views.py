@@ -1,4 +1,5 @@
 from django.db.models import Q
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.generics import (
     CreateAPIView,
     ListCreateAPIView,
@@ -50,3 +51,12 @@ class BoardRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
 class TaskCreateAPIView(CreateAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
+
+    def perform_create(self, serializer):
+        board_members = serializer.validated_data["board"].members.all()
+        user = self.request.user
+
+        if not user in board_members:
+            raise PermissionDenied
+
+        serializer.save()
