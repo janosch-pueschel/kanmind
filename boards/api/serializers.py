@@ -92,7 +92,11 @@ class TaskSerializer(serializers.ModelSerializer):
         return Comment.objects.filter(task=obj.id).count()
 
     def validate(self, data):
-        board = data["board"]
+        board = data.get("board")
+
+        if board is None:
+            board = self.instance.board
+
         board_members = Board.objects.get(id=board.id).members.all()
         assignee = data.get("assignee")
         reviewer = data.get("reviewer")
@@ -126,3 +130,8 @@ class BoardUpdateSerializer(serializers.ModelSerializer):
         model = Board
         fields = ["id", "title", "members", "members_data", "owner_data"]
         read_only_fields = ["id"]
+
+
+class TaskUpdateSerializer(TaskSerializer):
+    class Meta(TaskSerializer.Meta):
+        fields = [field for field in TaskSerializer.Meta.fields if field != "board"]

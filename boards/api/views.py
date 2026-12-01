@@ -8,12 +8,18 @@ from rest_framework.generics import (
 )
 from rest_framework.permissions import IsAuthenticated
 
-from boards.api.permissions import IsBoardMemberOrOwner, IsBoardOwner
+from boards.api.permissions import (
+    IsBoardMember,
+    IsBoardMemberOrOwner,
+    IsBoardOwner,
+    IsTaskAuthor,
+)
 from boards.api.serializers import (
     BoardDetailSerializer,
     BoardSerializer,
     BoardUpdateSerializer,
     TaskSerializer,
+    TaskUpdateSerializer,
 )
 from boards.models import Board, Task
 
@@ -77,3 +83,16 @@ class ReviewingTaskListAPIView(ListAPIView):
 
     def filter_queryset(self, queryset):
         return queryset.filter(reviewer=self.request.user)
+
+
+class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    lookup_url_kwarg = "task_id"
+    queryset = Task.objects.all()
+    serializer_class = TaskUpdateSerializer
+
+    def get_permissions(self):
+        if self.request.method == "PATCH":
+            return [IsAuthenticated(), IsBoardMember()]
+
+        if self.request.method == "DELETE":
+            return [IsAuthenticated(), (IsBoardMember | IsTaskAuthor)()]
