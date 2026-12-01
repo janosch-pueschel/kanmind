@@ -49,6 +49,9 @@ class Task(models.Model):
         null=True,
     )
     board = models.ForeignKey(Board, on_delete=models.CASCADE, related_name="tasks")
+    author = models.ForeignKey(
+        CustomUser, on_delete=models.CASCADE, related_name="tasks"
+    )
 
     def __str__(self):
         return self.title

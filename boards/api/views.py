@@ -60,7 +60,7 @@ class TaskCreateAPIView(CreateAPIView):
         if not user in board_members:
             raise PermissionDenied
 
-        serializer.save()
+        serializer.save(author=self.request.user)
 
 
 class AssignedTaskListAPIView(ListAPIView):
