@@ -2,6 +2,7 @@ from django.db.models import Q
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.generics import (
     CreateAPIView,
+    ListAPIView,
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView,
 )
@@ -60,3 +61,11 @@ class TaskCreateAPIView(CreateAPIView):
             raise PermissionDenied
 
         serializer.save()
+
+
+class AssignedTaskListAPIView(ListAPIView):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+
+    def filter_queryset(self, queryset):
+        return queryset.filter(assignee=self.request.user)
