@@ -8,6 +8,6 @@ from boards.api.views import (
 
 urlpatterns = [
     path("boards/", BoardListCreateAPIView.as_view()),
-    path("boards/<int:board_id>", BoardRetrieveUpdateDestroyAPIView.as_view()),
+    path("boards/<int:board_id>/", BoardRetrieveUpdateDestroyAPIView.as_view()),
     path("tasks/", TaskCreateAPIView.as_view()),
 ]
