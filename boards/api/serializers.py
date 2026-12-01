@@ -97,14 +97,14 @@ class TaskSerializer(serializers.ModelSerializer):
         if board is None:
             board = self.instance.board
 
-        board_members = Board.objects.get(id=board.id).members.all()
+        board_members = board.members.all()
         assignee = data.get("assignee")
         reviewer = data.get("reviewer")
 
-        if not assignee in board_members and assignee is not None:
+        if assignee is not None and not assignee in board_members:
             raise serializers.ValidationError("Assignee needs to be member of board.")
 
-        if not reviewer in board_members and reviewer is not None:
+        if reviewer is not None and not reviewer in board_members:
             raise serializers.ValidationError("Reviewer needs to be member of board.")
 
         return data
