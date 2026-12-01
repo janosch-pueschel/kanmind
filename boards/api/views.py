@@ -1,5 +1,9 @@
 from django.db.models import Q
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.generics import (
+    CreateAPIView,
+    ListCreateAPIView,
+    RetrieveUpdateDestroyAPIView,
+)
 from rest_framework.permissions import IsAuthenticated
 
 from boards.api.permissions import IsBoardMemberOrOwner, IsBoardOwner
@@ -7,8 +11,9 @@ from boards.api.serializers import (
     BoardDetailSerializer,
     BoardSerializer,
     BoardUpdateSerializer,
+    TaskSerializer,
 )
-from boards.models import Board
+from boards.models import Board, Task
 
 
 class BoardListCreateAPIView(ListCreateAPIView):
@@ -40,3 +45,8 @@ class BoardRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
             return [IsAuthenticated(), IsBoardOwner()]
 
         return [IsAuthenticated(), IsBoardMemberOrOwner()]
+
+
+class TaskCreateAPIView(CreateAPIView):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer

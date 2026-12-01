@@ -45,13 +45,29 @@ class BoardSerializer(serializers.ModelSerializer):
         ).count()
 
 
+class CustomUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ["id", "email", "fullname"]
+
+
 class TaskSerializer(serializers.ModelSerializer):
     comments_count = serializers.SerializerMethodField(read_only=True)
-    assignee = serializers.PrimaryKeyRelatedField(
+    assignee = CustomUserSerializer(read_only=True)
+    reviewer = CustomUserSerializer(read_only=True)
+    assignee_id = serializers.PrimaryKeyRelatedField(
         queryset=CustomUser.objects.all(),
+        write_only=True,
+        source="assignee",
+        required=False,
+        allow_null=True,
     )
-    reviewer = serializers.PrimaryKeyRelatedField(
+    reviewer_id = serializers.PrimaryKeyRelatedField(
         queryset=CustomUser.objects.all(),
+        write_only=True,
+        source="reviewer",
+        required=False,
+        allow_null=True,
     )
 
     class Meta:
@@ -67,16 +83,13 @@ class TaskSerializer(serializers.ModelSerializer):
             "reviewer",
             "due_date",
             "comments_count",
+            "assignee_id",
+            "reviewer_id",
         ]
+        read_only_fields = ["id"]
 
     def get_comments_count(self, obj):
         return Comment.objects.filter(task=obj.id).count()
-
-
-class CustomUserSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = CustomUser
-        fields = ["id", "email", "fullname"]
 
 
 class BoardDetailSerializer(serializers.ModelSerializer):

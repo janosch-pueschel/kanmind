@@ -1,8 +1,13 @@
 from django.urls import path
 
-from boards.api.views import BoardListCreateAPIView, BoardRetrieveUpdateDestroyAPIView
+from boards.api.views import (
+    BoardListCreateAPIView,
+    BoardRetrieveUpdateDestroyAPIView,
+    TaskCreateAPIView,
+)
 
 urlpatterns = [
     path("boards/", BoardListCreateAPIView.as_view()),
     path("boards/<int:board_id>", BoardRetrieveUpdateDestroyAPIView.as_view()),
+    path("tasks/", TaskCreateAPIView.as_view()),
 ]
