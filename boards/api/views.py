@@ -69,3 +69,11 @@ class AssignedTaskListAPIView(ListAPIView):
 
     def filter_queryset(self, queryset):
         return queryset.filter(assignee=self.request.user)
+
+
+class ReviewingTaskListAPIView(ListAPIView):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+
+    def filter_queryset(self, queryset):
+        return queryset.filter(reviewer=self.request.user)
