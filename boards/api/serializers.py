@@ -148,4 +148,5 @@ class EmailSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
         fields = ["id", "email", "fullname"]
-        read_only_fields = ["id", "email", "fullname"]
+        read_only_fields = ["id", "fullname"]
+        extra_kwargs = {"email": {"required": True}}

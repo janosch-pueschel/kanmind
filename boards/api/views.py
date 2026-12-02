@@ -134,11 +134,11 @@ class EmailRetrieveAPIView(RetrieveAPIView):
     serializer_class = EmailSerializer
 
     def get_object(self):
-        email = self.request.query_params.get("email")
+        serializer = self.get_serializer(data=self.request.query_params)
+        serializer.is_valid(raise_exception=True)
 
-        if not email:
-            raise ValidationError({"email": "This query parameter is required."})
+        user = get_object_or_404(
+            self.queryset.filter(email=serializer.validated_data["email"])
+        )
 
-        queryset = get_object_or_404(self.queryset.filter(email=email))
-
-        return queryset
+        return user
