@@ -21,7 +21,7 @@ urlpatterns = [
     path("tasks/", TaskCreateAPIView.as_view()),
     path("tasks/assigned-to-me/", AssignedTaskListAPIView.as_view()),
     path("tasks/reviewing/", ReviewingTaskListAPIView.as_view()),
-    path("tasks/<int:task_id>", TaskRetrieveUpdateDestroyAPIView.as_view()),
+    path("tasks/<int:task_id>/", TaskRetrieveUpdateDestroyAPIView.as_view()),
     path("tasks/<int:task_id>/comments/", CommentListCreateAPIView.as_view()),
     path(
         "tasks/<int:task_id>/comments/<int:comment_id>/",
