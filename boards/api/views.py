@@ -35,9 +35,8 @@ class BoardListCreateAPIView(ListCreateAPIView):
     queryset = Board.objects.all()
     serializer_class = BoardSerializer
 
-    def filter_queryset(self, queryset):
-        print(self.request.user.id)
-        return queryset.filter(
+    def get_queryset(self):
+        return self.queryset.filter(
             Q(owner_id=self.request.user) | Q(members__id=self.request.user.id)
         ).distinct()
 
@@ -80,16 +79,16 @@ class AssignedTaskListAPIView(ListAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
-    def filter_queryset(self, queryset):
-        return queryset.filter(assignee=self.request.user)
+    def get_queryset(self):
+        return self.queryset.filter(assignee=self.request.user)
 
 
 class ReviewingTaskListAPIView(ListAPIView):
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
-    def filter_queryset(self, queryset):
-        return queryset.filter(reviewer=self.request.user)
+    def get_queryset(self):
+        return self.queryset.filter(reviewer=self.request.user)
 
 
 class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
