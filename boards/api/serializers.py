@@ -142,3 +142,10 @@ class CommentSerializer(serializers.ModelSerializer):
         model = Comment
         fields = ["id", "created_at", "author", "content"]
         read_only_fields = ["id", "created_at", "author"]
+
+
+class EmailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ["id", "email", "fullname"]
+        read_only_fields = ["id", "email", "fullname"]

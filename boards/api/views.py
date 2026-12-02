@@ -1,10 +1,11 @@
 from django.db.models import Q
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.generics import (
     CreateAPIView,
     DestroyAPIView,
     ListAPIView,
     ListCreateAPIView,
+    RetrieveAPIView,
     RetrieveUpdateDestroyAPIView,
     get_object_or_404,
 )
@@ -22,10 +23,12 @@ from boards.api.serializers import (
     BoardSerializer,
     BoardUpdateSerializer,
     CommentSerializer,
+    EmailSerializer,
     TaskSerializer,
     TaskUpdateSerializer,
 )
 from boards.models import Board, Comment, Task
+from user_auth.models import CustomUser
 
 
 class BoardListCreateAPIView(ListCreateAPIView):
@@ -125,3 +128,18 @@ class CommentDestroyAPIView(DestroyAPIView):
     lookup_url_kwarg = "comment_id"
     queryset = Comment.objects.all()
     permission_classes = [IsAuthenticated, IsAuthor]
+
+
+class EmailRetrieveAPIView(RetrieveAPIView):
+    queryset = CustomUser.objects.all()
+    serializer_class = EmailSerializer
+
+    def get_object(self):
+        email = self.request.query_params.get("email")
+
+        if not email:
+            raise ValidationError({"email": "This query parameter is required."})
+
+        queryset = get_object_or_404(self.queryset.filter(email=email))
+
+        return queryset

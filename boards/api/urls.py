@@ -6,6 +6,7 @@ from boards.api.views import (
     BoardRetrieveUpdateDestroyAPIView,
     CommentDestroyAPIView,
     CommentListCreateAPIView,
+    EmailRetrieveAPIView,
     ReviewingTaskListAPIView,
     TaskRetrieveUpdateDestroyAPIView,
 )
@@ -27,4 +28,5 @@ urlpatterns = [
         "tasks/<int:task_id>/comments/<int:comment_id>/",
         CommentDestroyAPIView.as_view(),
     ),
+    path("email-check/", EmailRetrieveAPIView.as_view()),
 ]
