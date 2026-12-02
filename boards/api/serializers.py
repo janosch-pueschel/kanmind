@@ -135,3 +135,10 @@ class BoardUpdateSerializer(serializers.ModelSerializer):
 class TaskUpdateSerializer(TaskSerializer):
     class Meta(TaskSerializer.Meta):
         fields = [field for field in TaskSerializer.Meta.fields if field != "board"]
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Comment
+        fields = ["id", "created_at", "author", "content"]
+        read_only_fields = ["id", "created_at", "author"]

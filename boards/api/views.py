@@ -5,8 +5,10 @@ from rest_framework.generics import (
     ListAPIView,
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView,
+    get_object_or_404,
 )
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
 from boards.api.permissions import (
     IsBoardMember,
@@ -18,10 +20,11 @@ from boards.api.serializers import (
     BoardDetailSerializer,
     BoardSerializer,
     BoardUpdateSerializer,
+    CommentSerializer,
     TaskSerializer,
     TaskUpdateSerializer,
 )
-from boards.models import Board, Task
+from boards.models import Board, Comment, Task
 
 
 class BoardListCreateAPIView(ListCreateAPIView):
@@ -96,3 +99,22 @@ class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
 
         if self.request.method == "DELETE":
             return [IsAuthenticated(), (IsBoardMember | IsTaskAuthor)()]
+
+
+class CommentListCreateAPIView(ListCreateAPIView):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
+    permission_classes = [IsAuthenticated, IsBoardMember]
+
+    def get_queryset(self):
+        task = self.get_task()
+        return self.queryset.filter(task=task)
+
+    def perform_create(self, serializer):
+        task = self.get_task()
+        serializer.save(task=task, author=self.request.user)
+
+    def get_task(self):
+        task = get_object_or_404(Task, pk=self.kwargs["task_id"])
+        self.check_object_permissions(self.request, task)
+        return task
