@@ -4,6 +4,7 @@ from boards.api.views import (
     AssignedTaskListAPIView,
     BoardListCreateAPIView,
     BoardRetrieveUpdateDestroyAPIView,
+    CommentDestroyAPIView,
     CommentListCreateAPIView,
     ReviewingTaskListAPIView,
     TaskRetrieveUpdateDestroyAPIView,
@@ -22,4 +23,8 @@ urlpatterns = [
     path("tasks/reviewing/", ReviewingTaskListAPIView.as_view()),
     path("tasks/<int:task_id>", TaskRetrieveUpdateDestroyAPIView.as_view()),
     path("tasks/<int:task_id>/comments/", CommentListCreateAPIView.as_view()),
+    path(
+        "tasks/<int:task_id>/comments/<int:comment_id>/",
+        CommentDestroyAPIView.as_view(),
+    ),
 ]

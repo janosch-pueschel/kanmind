@@ -19,7 +19,7 @@ class IsBoardMember(permissions.BasePermission):
         return is_member
 
 
-class IsTaskAuthor(permissions.BasePermission):
+class IsAuthor(permissions.BasePermission):
     def has_object_permission(self, request, view, obj):
         is_author = obj.author == request.user
         return is_author

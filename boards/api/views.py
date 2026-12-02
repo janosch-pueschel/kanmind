@@ -2,6 +2,7 @@ from django.db.models import Q
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.generics import (
     CreateAPIView,
+    DestroyAPIView,
     ListAPIView,
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView,
@@ -14,7 +15,7 @@ from boards.api.permissions import (
     IsBoardMember,
     IsBoardMemberOrOwner,
     IsBoardOwner,
-    IsTaskAuthor,
+    IsAuthor,
 )
 from boards.api.serializers import (
     BoardDetailSerializer,
@@ -98,7 +99,7 @@ class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
             return [IsAuthenticated(), IsBoardMember()]
 
         if self.request.method == "DELETE":
-            return [IsAuthenticated(), (IsBoardMember | IsTaskAuthor)()]
+            return [IsAuthenticated(), (IsBoardMember | IsAuthor)()]
 
 
 class CommentListCreateAPIView(ListCreateAPIView):
@@ -118,3 +119,9 @@ class CommentListCreateAPIView(ListCreateAPIView):
         task = get_object_or_404(Task, pk=self.kwargs["task_id"])
         self.check_object_permissions(self.request, task)
         return task
+
+
+class CommentDestroyAPIView(DestroyAPIView):
+    lookup_url_kwarg = "comment_id"
+    queryset = Comment.objects.all()
+    permission_classes = [IsAuthenticated, IsAuthor]
