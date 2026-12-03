@@ -7,4 +7,4 @@ from user_auth.models import CustomUser
 
 @admin.register(CustomUser)
 class CustomUserAdmin(admin.ModelAdmin):
-    list_display = ["id", "fullname", "username"]
+    list_display = ["id", "fullname", "email"]

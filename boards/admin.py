@@ -13,9 +13,6 @@ class TaskAdmin(admin.ModelAdmin):
     list_display = [
         "id",
         "title",
-        "status",
-        "priority",
-        "due_date",
         "assignee",
         "reviewer",
         "board",
