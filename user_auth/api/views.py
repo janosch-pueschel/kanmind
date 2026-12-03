@@ -8,6 +8,8 @@ from user_auth.api.serializers import LoginSerializer, RegistrationSerializer
 
 
 class RegistrationView(APIView):
+    """Register a user and return an authentication token and user data."""
+
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
@@ -31,6 +33,8 @@ class RegistrationView(APIView):
 
 
 class LoginView(APIView):
+    """Authenticate a user and return an authentication token and user data."""
+
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):

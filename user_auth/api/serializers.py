@@ -5,6 +5,8 @@ from user_auth.models import CustomUser
 
 
 class RegistrationSerializer(serializers.ModelSerializer):
+    """Validate registration details and create a user account."""
+
     repeated_password = serializers.CharField(write_only=True)
 
     class Meta:
@@ -33,5 +35,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
 
 
 class LoginSerializer(serializers.Serializer):
+    """Validate the email and password submitted for login."""
+
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True)

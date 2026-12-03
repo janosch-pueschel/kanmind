@@ -4,6 +4,8 @@ from user_auth.models import CustomUser
 
 
 class Board(models.Model):
+    """Represent a Kanban board."""
+
     title = models.CharField(max_length=200)
     members = models.ManyToManyField(CustomUser, related_name="participating_boards")
     owner = models.ForeignKey(
@@ -15,6 +17,8 @@ class Board(models.Model):
 
 
 class Task(models.Model):
+    """Represent a task on a board."""
+
     title = models.CharField(max_length=200)
     description = models.TextField()
 
@@ -58,6 +62,8 @@ class Task(models.Model):
 
 
 class Comment(models.Model):
+    """Represent a comment on a task."""
+
     created_at = models.DateTimeField(auto_now_add=True)
     content = models.TextField()
     author = models.ForeignKey(

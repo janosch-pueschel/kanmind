@@ -5,6 +5,8 @@ from user_auth.models import CustomUser
 
 
 class BoardSerializer(serializers.ModelSerializer):
+    """Serialize board summaries."""
+
     member_count = serializers.SerializerMethodField(read_only=True)
     ticket_count = serializers.SerializerMethodField(read_only=True)
     tasks_to_do_count = serializers.SerializerMethodField(read_only=True)
@@ -46,12 +48,16 @@ class BoardSerializer(serializers.ModelSerializer):
 
 
 class CustomUserSerializer(serializers.ModelSerializer):
+    """Serialize the public user details exposed by the API."""
+
     class Meta:
         model = CustomUser
         fields = ["id", "email", "fullname"]
 
 
 class TaskSerializer(serializers.ModelSerializer):
+    """Serialize tasks and ensure assignees and reviewers belong to the task's board."""
+
     comments_count = serializers.SerializerMethodField(read_only=True)
     assignee = CustomUserSerializer(read_only=True)
     reviewer = CustomUserSerializer(read_only=True)
@@ -111,6 +117,8 @@ class TaskSerializer(serializers.ModelSerializer):
 
 
 class BoardDetailSerializer(serializers.ModelSerializer):
+    """Serialize a board with details on its members and tasks."""
+
     members = CustomUserSerializer(many=True, read_only=True)
     tasks = TaskSerializer(many=True, read_only=True)
 
@@ -120,6 +128,8 @@ class BoardDetailSerializer(serializers.ModelSerializer):
 
 
 class BoardUpdateSerializer(serializers.ModelSerializer):
+    """Serialize board updates and return details on its owner and members."""
+
     members = serializers.PrimaryKeyRelatedField(
         many=True, queryset=CustomUser.objects.all(), write_only=True
     )
@@ -133,6 +143,8 @@ class BoardUpdateSerializer(serializers.ModelSerializer):
 
 
 class TaskUpdateSerializer(TaskSerializer):
+    """Serialize task updates without board or comment-count fields."""
+
     class Meta(TaskSerializer.Meta):
         fields = [
             field
@@ -142,6 +154,8 @@ class TaskUpdateSerializer(TaskSerializer):
 
 
 class CommentSerializer(serializers.ModelSerializer):
+    """Serialize task comments."""
+
     class Meta:
         model = Comment
         fields = ["id", "created_at", "author", "content"]
@@ -149,6 +163,8 @@ class CommentSerializer(serializers.ModelSerializer):
 
 
 class EmailSerializer(serializers.ModelSerializer):
+    """Serialize a user lookup by email address."""
+
     class Meta:
         model = CustomUser
         fields = ["id", "email", "fullname"]

@@ -32,6 +32,8 @@ from user_auth.models import CustomUser
 
 
 class BoardListCreateAPIView(ListCreateAPIView):
+    """List boards available to the user or create a board they own."""
+
     queryset = Board.objects.all()
     serializer_class = BoardSerializer
 
@@ -45,6 +47,8 @@ class BoardListCreateAPIView(ListCreateAPIView):
 
 
 class BoardRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    """Retrieve, update, or delete a board with owner/member access checks."""
+
     lookup_url_kwarg = "board_id"
     queryset = Board.objects.all()
 
@@ -62,6 +66,8 @@ class BoardRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
 
 
 class TaskCreateAPIView(CreateAPIView):
+    """Create a task on a board the requesting user belongs to."""
+
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
@@ -76,6 +82,8 @@ class TaskCreateAPIView(CreateAPIView):
 
 
 class AssignedTaskListAPIView(ListAPIView):
+    """List tasks assigned to the requesting user."""
+
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
@@ -84,6 +92,8 @@ class AssignedTaskListAPIView(ListAPIView):
 
 
 class ReviewingTaskListAPIView(ListAPIView):
+    """List tasks awaiting review by the requesting user."""
+
     queryset = Task.objects.all()
     serializer_class = TaskSerializer
 
@@ -92,6 +102,8 @@ class ReviewingTaskListAPIView(ListAPIView):
 
 
 class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    """Retrieve, update, or delete a task with board-based access checks."""
+
     lookup_url_kwarg = "task_id"
     queryset = Task.objects.all()
     serializer_class = TaskUpdateSerializer
@@ -105,6 +117,8 @@ class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
 
 
 class CommentListCreateAPIView(ListCreateAPIView):
+    """List or create comments on a task accessible to the requesting user."""
+
     queryset = Comment.objects.all()
     serializer_class = CommentSerializer
     permission_classes = [IsAuthenticated, IsBoardMember]
@@ -124,6 +138,8 @@ class CommentListCreateAPIView(ListCreateAPIView):
 
 
 class CommentDestroyAPIView(DestroyAPIView):
+    """Delete a comment authored by the requesting user."""
+
     lookup_url_kwarg = "comment_id"
     queryset = Comment.objects.all()
     permission_classes = [IsAuthenticated, IsAuthor]
@@ -137,6 +153,8 @@ class CommentDestroyAPIView(DestroyAPIView):
 
 
 class EmailRetrieveAPIView(RetrieveAPIView):
+    """Retrieve a user's public details by email address."""
+
     queryset = CustomUser.objects.all()
     serializer_class = EmailSerializer
 
