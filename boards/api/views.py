@@ -105,6 +105,7 @@ class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     """Retrieve, update, or delete a task with board-based access checks."""
 
     lookup_url_kwarg = "task_id"
+    http_method_names = ["patch", "delete", "options"]
     queryset = Task.objects.all()
     serializer_class = TaskUpdateSerializer
 
@@ -114,6 +115,8 @@ class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
 
         if self.request.method == "DELETE":
             return [IsAuthenticated(), (IsBoardOwner | IsAuthor)()]
+
+        return [IsAuthenticated()]
 
 
 class CommentListCreateAPIView(ListCreateAPIView):
