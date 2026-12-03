@@ -1,5 +1,7 @@
 from rest_framework import permissions
 
+from boards.models import Task
+
 
 class IsBoardMemberOrOwner(permissions.BasePermission):
     def has_object_permission(self, request, view, obj):
@@ -10,6 +12,9 @@ class IsBoardMemberOrOwner(permissions.BasePermission):
 
 class IsBoardOwner(permissions.BasePermission):
     def has_object_permission(self, request, view, obj):
+        if isinstance(obj, Task):
+            return obj.board.owner_id == request.user.id
+
         return obj.owner_id == request.user.id
 
 

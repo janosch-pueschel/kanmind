@@ -101,7 +101,7 @@ class TaskRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
             return [IsAuthenticated(), IsBoardMember()]
 
         if self.request.method == "DELETE":
-            return [IsAuthenticated(), (IsBoardMember | IsAuthor)()]
+            return [IsAuthenticated(), (IsBoardOwner | IsAuthor)()]
 
 
 class CommentListCreateAPIView(ListCreateAPIView):
