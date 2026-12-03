@@ -128,6 +128,13 @@ class CommentDestroyAPIView(DestroyAPIView):
     queryset = Comment.objects.all()
     permission_classes = [IsAuthenticated, IsAuthor]
 
+    def perform_destroy(self, instance):
+        task_id = self.kwargs["task_id"]
+        task = get_object_or_404(Task, pk=task_id)
+
+        if task:
+            super().perform_destroy(instance)
+
 
 class EmailRetrieveAPIView(RetrieveAPIView):
     queryset = CustomUser.objects.all()
