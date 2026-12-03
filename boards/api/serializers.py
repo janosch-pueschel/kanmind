@@ -134,7 +134,11 @@ class BoardUpdateSerializer(serializers.ModelSerializer):
 
 class TaskUpdateSerializer(TaskSerializer):
     class Meta(TaskSerializer.Meta):
-        fields = [field for field in TaskSerializer.Meta.fields if field != "board"]
+        fields = [
+            field
+            for field in TaskSerializer.Meta.fields
+            if field != "board" and field != "comments_count"
+        ]
 
 
 class CommentSerializer(serializers.ModelSerializer):
