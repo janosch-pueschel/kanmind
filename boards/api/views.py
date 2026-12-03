@@ -145,7 +145,7 @@ class EmailRetrieveAPIView(RetrieveAPIView):
         serializer.is_valid(raise_exception=True)
 
         user = get_object_or_404(
-            self.queryset.filter(email=serializer.validated_data["email"])
+            self.get_queryset(), email=serializer.validated_data["email"]
         )
 
         return user
