@@ -52,13 +52,43 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 5. Apply database migrations
+### 5. Configure environment variables
+
+Create a `.env` file in the project root by copying the provided `.env.example` file.
+
+**macOS / Linux**
+
+```bash
+cp .env.example .env
+```
+
+**Windows (PowerShell)**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Generate a unique Django secret key:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Open the `.env` file and replace the placeholder with your generated secret key:
+
+```dotenv
+SECRET_KEY='your-generated-secret-key'
+```
+
+Keep your `.env` file private and never commit it to version control.
+
+### 6. Apply database migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 6. Create a superuser (optional)
+### 7. Create a superuser (optional)
 
 Create an administrator account to access the Django admin panel.
 
@@ -66,7 +96,7 @@ Create an administrator account to access the Django admin panel.
 python manage.py createsuperuser
 ```
 
-### 7. Start the development server
+### 8. Start the development server
 
 ```bash
 python manage.py runserver
