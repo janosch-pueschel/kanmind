@@ -1,6 +1,7 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from user_auth.models import CustomUser
+User = get_user_model()
 
 
 class RegistrationSerializer(serializers.ModelSerializer):
@@ -9,7 +10,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
     repeated_password = serializers.CharField(write_only=True)
 
     class Meta:
-        model = CustomUser
+        model = User
         fields = ["fullname", "email", "password", "repeated_password"]
         extra_kwargs = {"password": {"write_only": True}}
 
@@ -21,7 +22,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
         return data
 
     def validate_email(self, value):
-        if CustomUser.objects.filter(email=value):
+        if User.objects.filter(email=value):
             raise serializers.ValidationError("Email address already in use")
 
         return value
@@ -30,7 +31,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
         validated_data.pop("repeated_password")
         validated_data["username"] = validated_data["email"]
 
-        return CustomUser.objects.create_user(**validated_data)
+        return User.objects.create_user(**validated_data)
 
 
 class LoginSerializer(serializers.Serializer):

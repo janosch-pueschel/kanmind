@@ -1,15 +1,17 @@
 from django.db import models
 
-from user_auth.models import CustomUser
+from django.conf import settings
 
 
 class Board(models.Model):
     """Represent a Kanban board."""
 
     title = models.CharField(max_length=200)
-    members = models.ManyToManyField(CustomUser, related_name="participating_boards")
+    members = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, related_name="participating_boards"
+    )
     owner = models.ForeignKey(
-        CustomUser, related_name="owned_boards", on_delete=models.CASCADE
+        settings.AUTH_USER_MODEL, related_name="owned_boards", on_delete=models.CASCADE
     )
 
     def __str__(self):
@@ -39,14 +41,14 @@ class Task(models.Model):
 
     due_date = models.DateField()
     assignee = models.ForeignKey(
-        CustomUser,
+        settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         related_name="assigned_tasks",
         blank=True,
         null=True,
     )
     reviewer = models.ForeignKey(
-        CustomUser,
+        settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         related_name="review_tasks",
         blank=True,
@@ -54,7 +56,7 @@ class Task(models.Model):
     )
     board = models.ForeignKey(Board, on_delete=models.CASCADE, related_name="tasks")
     author = models.ForeignKey(
-        CustomUser, on_delete=models.CASCADE, related_name="tasks"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tasks"
     )
 
     def __str__(self):
@@ -67,7 +69,7 @@ class Comment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     content = models.TextField()
     author = models.ForeignKey(
-        CustomUser,
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         blank=True,
         null=True,

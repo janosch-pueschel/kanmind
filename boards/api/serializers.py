@@ -1,7 +1,10 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from boards.models import Board, Comment, Task
 from user_auth.models import CustomUser
+
+User = get_user_model()
 
 
 class BoardSerializer(serializers.ModelSerializer):
@@ -12,7 +15,7 @@ class BoardSerializer(serializers.ModelSerializer):
     tasks_to_do_count = serializers.SerializerMethodField(read_only=True)
     tasks_high_prio_count = serializers.SerializerMethodField(read_only=True)
     members = serializers.PrimaryKeyRelatedField(
-        many=True, queryset=CustomUser.objects.all(), write_only=True
+        many=True, queryset=User.objects.all(), write_only=True
     )
 
     class Meta:
@@ -51,7 +54,7 @@ class CustomUserSerializer(serializers.ModelSerializer):
     """Serialize the public user details exposed by the API."""
 
     class Meta:
-        model = CustomUser
+        model = User
         fields = ["id", "email", "fullname"]
 
 
@@ -62,14 +65,14 @@ class TaskSerializer(serializers.ModelSerializer):
     assignee = CustomUserSerializer(read_only=True)
     reviewer = CustomUserSerializer(read_only=True)
     assignee_id = serializers.PrimaryKeyRelatedField(
-        queryset=CustomUser.objects.all(),
+        queryset=User.objects.all(),
         write_only=True,
         source="assignee",
         required=False,
         allow_null=True,
     )
     reviewer_id = serializers.PrimaryKeyRelatedField(
-        queryset=CustomUser.objects.all(),
+        queryset=User.objects.all(),
         write_only=True,
         source="reviewer",
         required=False,
@@ -131,7 +134,7 @@ class BoardUpdateSerializer(serializers.ModelSerializer):
     """Serialize board updates and return details on its owner and members."""
 
     members = serializers.PrimaryKeyRelatedField(
-        many=True, queryset=CustomUser.objects.all(), write_only=True
+        many=True, queryset=User.objects.all(), write_only=True
     )
     members_data = CustomUserSerializer(many=True, read_only=True, source="members")
     owner_data = CustomUserSerializer(read_only=True, source="owner")
@@ -166,7 +169,7 @@ class EmailSerializer(serializers.ModelSerializer):
     """Serialize a user lookup by email address."""
 
     class Meta:
-        model = CustomUser
+        model = User
         fields = ["id", "email", "fullname"]
         read_only_fields = ["id", "fullname"]
         extra_kwargs = {"email": {"required": True}}

@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.db.models import Q
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.generics import (
@@ -27,7 +28,6 @@ from boards.api.serializers import (
     TaskUpdateSerializer,
 )
 from boards.models import Board, Comment, Task
-from user_auth.models import CustomUser
 
 
 class BoardListCreateAPIView(ListCreateAPIView):
@@ -157,7 +157,9 @@ class CommentDestroyAPIView(DestroyAPIView):
 class EmailRetrieveAPIView(RetrieveAPIView):
     """Retrieve a user's public details by email address."""
 
-    queryset = CustomUser.objects.all()
+    User = get_user_model()
+
+    queryset = User.objects.all()
     serializer_class = EmailSerializer
 
     def get_object(self):

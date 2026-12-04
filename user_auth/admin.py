@@ -1,10 +1,9 @@
-from atexit import register
-
 from django.contrib import admin
+from django.contrib.auth import get_user_model
 
-from user_auth.models import CustomUser
+User = get_user_model()
 
 
-@admin.register(CustomUser)
+@admin.register(User)
 class CustomUserAdmin(admin.ModelAdmin):
     list_display = ["id", "fullname", "email"]
