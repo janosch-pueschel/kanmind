@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
+from boards.api.fields import PrimaryKeyRelatedFieldOr404
 from boards.models import Board, Comment, Task
 from user_auth.models import CustomUser
 
@@ -61,6 +62,9 @@ class CustomUserSerializer(serializers.ModelSerializer):
 class TaskSerializer(serializers.ModelSerializer):
     """Serialize tasks and ensure assignees and reviewers belong to the task's board."""
 
+    board = PrimaryKeyRelatedFieldOr404(
+        queryset=Board.objects.all(), not_found_message="Board does not exist."
+    )
     comments_count = serializers.SerializerMethodField(read_only=True)
     assignee = CustomUserSerializer(read_only=True)
     reviewer = CustomUserSerializer(read_only=True)
