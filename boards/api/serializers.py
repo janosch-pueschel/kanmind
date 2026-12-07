@@ -159,10 +159,12 @@ class TaskUpdateSerializer(TaskSerializer):
 class CommentSerializer(serializers.ModelSerializer):
     """Serialize task comments."""
 
+    author = serializers.SlugRelatedField(read_only=True, slug_field="fullname")
+
     class Meta:
         model = Comment
         fields = ["id", "created_at", "author", "content"]
-        read_only_fields = ["id", "created_at", "author"]
+        read_only_fields = ["id", "created_at"]
 
 
 class EmailSerializer(serializers.ModelSerializer):
